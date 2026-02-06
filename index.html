@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhi's Mission</title>
+    <style>
+        body { 
+            background-color: black; 
+            color: #00f3ff; 
+            font-family: monospace; 
+            text-align: center; 
+            padding-top: 50px;
+        }
+        .card {
+            border: 2px solid #00f3ff;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+        .btn-yes { background: #00f3ff; color: black; }
+        .btn-no { background: red; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>SYSTEM BOOT...</h1>
+        <p>Initializing FAZXVIE Protocol...</p>
+        
+        <div id="gameArea" style="display:none;">
+            <p><strong>MISSION:</strong> Buy me a treat.</p>
+            <button class="btn-yes" onclick="finish()">ACCEPT</button>
+            <button class="btn-no" id="noBtn" onmouseover="move()" ontouchstart="move()">DECLINE</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const topicName = "fazxvie_mission_007"; 
+
+        // Show game after 2 seconds
+        setTimeout(function() {
+            document.querySelector('h1').innerText = "ACCESS GRANTED";
+            document.querySelector('p').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+        }, 2000);
+
+        function move() {
+            const btn = document.getElementById('noBtn');
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 200;
+            btn.style.transform = "translate(" + x + "px, " + y + "px)";
+        }
+
+        function finish() {
+            alert("Contract Sealed! (Sending notification...)");
+            
+            // Send Alert
+            fetch("https://ntfy.sh/" + topicName, {
+                method: "POST",
+                body: "🚀 SUCCESS: Siddhi accepted the mission!",
+                headers: { "Title": "Mission Update" }
+            });
+        }
+    </script>
+
+</body>
+</html>
